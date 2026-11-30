@@ -56,7 +56,8 @@ A estrutura final vai ser:
     └── bucket-seguro/
         ├── main.tf
         ├── outputs.tf
-        └── variables.tf
+        ├── variables.tf
+        └── versions.tf
 ```
 
 ### 2. Escreva o módulo
@@ -119,8 +120,23 @@ output "arn" {
 }
 ```
 
-!!! info "O módulo não tem `provider`"
-    Repare que não existe `providers.tf` dentro do módulo. Ele usa o provider configurado no módulo raiz (região, tags padrão, credenciais).
+Por fim, o **`modules/bucket-seguro/versions.tf`**, dizendo de quais versões o módulo precisa:
+
+```hcl title="03-modulos/modules/bucket-seguro/versions.tf"
+terraform {
+  required_version = ">= 1.10"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+```
+
+!!! info "O módulo declara o provider, mas não configura"
+    O módulo diz **qual** provider precisa (`required_providers`), mas não tem um bloco `provider "aws" { ... }`. Ele usa o provider configurado no módulo raiz (região, tags padrão, credenciais). Assim, o mesmo módulo funciona em qualquer conta ou região.
 
 ### 3. Use o módulo duas vezes
 
@@ -280,6 +296,6 @@ Abra o PR, faça o merge e volte para a `main`.
 - Mudou um `module`? `terraform init`.
 - Módulos do Registry: sempre com `version` fixa e documentação lida.
 
-🎉 **Você terminou a etapa de Terraform!** Você criou um bucket, uma rede completa e um servidor só com código, guardou o state com segurança e montou um módulo reaproveitável. Na última etapa, o GitHub vai rodar tudo isso sozinho a cada Pull Request.
+🎉 **Você terminou a etapa de Terraform!** Você criou um bucket, uma rede completa e um servidor só com código, guardou o state com segurança e montou um módulo reaproveitável. Na última etapa, você vai juntar tudo num fluxo de trabalho de verdade, com o GitHub conferindo o seu código a cada Pull Request.
 
 **Próximo passo:** [Juntando tudo](../04-juntando-tudo/index.md)

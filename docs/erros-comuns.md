@@ -55,3 +55,14 @@ Todos os erros que aparecem nas páginas do wiki, reunidos em um lugar. Use ++ct
 | O plan quer **apagar** algo que você não esperava | `key` do backend errada, pasta errada ou mudança que força recriação | **Não aplique.** Confira `terraform state list` e procure `forces replacement` no plan |
 | `AccessDenied ... service control policy` | Regra da landing zone | Confira região e tags no `default_tags`; se precisar, fale com quem administra |
 
+## GitHub Actions
+
+| Mensagem | O que significa | Como resolver |
+|---|---|---|
+| Os checks não aparecem no PR | Arquivo do workflow no lugar errado ou com erro | Caminho exato: `.github/workflows/terraform.yml`; veja a aba **Actions** |
+| `Invalid workflow file` | Erro de indentação no YAML | 2 espaços por nível, nunca tab; a mensagem diz a linha |
+| Passo `terraform fmt` falhou | Arquivo fora do padrão de formatação | `terraform fmt -recursive`, commit e push |
+| tflint: `declared but not used` | Variável declarada e não usada | Use a variável ou apague a declaração |
+| tflint: `is an invalid value as instance_type` | Tipo de instância que não existe | Corrija o `instance_type` (ex.: `t3.micro`) |
+| Pasta nova sem check | Pasta fora da matrix | Adicione na lista `pasta:` do workflow |
+

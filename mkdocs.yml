@@ -76,6 +76,9 @@ nav:
       - "State: o caderno do Terraform": 03-terraform/state.md
       - Rede e servidor do zero (VPC e EC2): 03-terraform/vpc-e-ec2.md
       - Módulos: 03-terraform/modulos.md
-  - "4. Juntando tudo": 04-juntando-tudo/index.md
+  - "4. Juntando tudo":
+      - 04-juntando-tudo/index.md
+      - Validação automática no Pull Request: 04-juntando-tudo/validacao-no-pr.md
+      - O fluxo completo (e o projeto final): 04-juntando-tudo/fluxo-completo.md
   - Glossário: glossario.md
   - Erros comuns: erros-comuns.md

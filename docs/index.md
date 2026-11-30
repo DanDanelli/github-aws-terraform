@@ -19,7 +19,7 @@ flowchart LR
 | **[1. Git e GitHub](01-git-github/index.md)** | Conta no GitHub, Git instalado e o fluxo de branch e Pull Request funcionando |
 | **[2. AWS](02-aws/index.md)** | Acesso à sua sandbox pelo SSO, AWS CLI configurado e o primeiro bucket S3 |
 | **[3. Terraform](03-terraform/index.md)** | Bucket, rede (VPC) e servidor (EC2) criados e destruídos a partir de código |
-| **[4. Juntando tudo](04-juntando-tudo/index.md)** | O GitHub rodando o Terraform sozinho a cada Pull Request |
+| **[4. Juntando tudo](04-juntando-tudo/index.md)** | O GitHub validando o seu código Terraform a cada Pull Request, e o fluxo de trabalho completo |
 
 ## Como usar
 

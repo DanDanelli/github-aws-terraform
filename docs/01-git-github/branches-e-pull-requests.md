@@ -25,7 +25,7 @@ gitGraph
 ```
 
 !!! tip "Por que isso importa para o resto do curso"
-    Na etapa 4, o GitHub vai rodar o Terraform a cada PR e mostrar o que vai mudar na AWS **antes** do merge. Tudo começa com este fluxo.
+    Todo o código Terraform que você escrever vai passar por este fluxo. Na etapa 4, o GitHub vai até conferir o seu código automaticamente a cada PR.
 
 ## Mão na massa
 

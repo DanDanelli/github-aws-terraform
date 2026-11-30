@@ -26,7 +26,7 @@ flowchart LR
 Até agora o state ficou na sua pasta (`terraform.tfstate`). Isso tem problemas:
 
 - Se você perder o computador, o Terraform "esquece" tudo o que criou.
-- Se outra pessoa (ou o GitHub Actions, na próxima etapa) rodar o mesmo código, ela não tem o seu state.
+- Se outra pessoa (ou você, em outro computador) rodar o mesmo código, ela não tem o seu state.
 - O state pode conter **dados sensíveis** e não pode ir para o Git.
 
 A solução é um **backend remoto**: o state fica num bucket S3 com versionamento (dá para voltar a uma versão antiga) e com uma **trava** (*lock*) que impede duas pessoas de rodar `apply` ao mesmo tempo.
@@ -200,7 +200,7 @@ Abra o PR, faça o merge e volte para a `main`.
     Você criou ou mudou o `backend.tf`. Rode `terraform init` (ou `terraform init -migrate-state` se já existia um state).
 
 ??? failure "`Error acquiring the state lock`"
-    Outra execução está usando o state: outro terminal, o GitHub Actions ou uma execução que travou. Espere terminar. Se tiver **certeza** de que nada está rodando (por exemplo, o terminal fechou no meio de um apply), use o `ID` mostrado no erro:
+    Outra execução está usando o state: outro terminal, outra pessoa ou uma execução que travou. Espere terminar. Se tiver **certeza** de que nada está rodando (por exemplo, o terminal fechou no meio de um apply), use o `ID` mostrado no erro:
 
     ```bash
     terraform force-unlock ID-DA-TRAVA

@@ -32,6 +32,12 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **Bucket**
 :   Um "contêiner" de arquivos no S3. O nome é único no mundo inteiro.
 
+**Check**
+:   O resultado de um workflow que aparece no Pull Request: ✅ passou ou ❌ falhou.
+
+**CI (Continuous Integration)**
+:   Conferir automaticamente cada mudança antes de ela entrar na `main`. Veja [Validação automática no Pull Request](04-juntando-tudo/validacao-no-pr.md).
+
 **Clone**
 :   Cópia completa de um repositório do GitHub no seu computador, com todo o histórico.
 
@@ -50,11 +56,17 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **Data source**
 :   Bloco `data` do Terraform: lê uma informação da AWS sem criar nada (ex.: a AMI mais recente).
 
+**Dependabot**
+:   Robô do GitHub que abre Pull Requests quando sai versão nova de algo que o repositório usa.
+
 **Destroy**
 :   Comando do Terraform que apaga tudo o que aquele código criou.
 
 **Diff**
 :   A diferença entre duas versões de um arquivo: linhas adicionadas (`+`, verde) e removidas (`-`, vermelho).
+
+**Drift**
+:   Quando a AWS fica diferente do código Terraform, normalmente porque alguém mudou algo pelo console.
 
 **EC2**
 :   Serviço de servidores virtuais da AWS. Cada servidor é uma **instância**. Veja [Rede e servidor do zero](03-terraform/vpc-e-ec2.md).
@@ -64,6 +76,9 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 
 **GitHub**
 :   Site onde você guarda repositórios Git na nuvem e colabora com outras pessoas.
+
+**GitHub Actions**
+:   Serviço do GitHub que roda comandos automaticamente a cada push, Pull Request ou outro evento.
 
 **HCL**
 :   A linguagem dos arquivos `.tf` do Terraform.
@@ -100,6 +115,9 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 
 **Módulo**
 :   Uma pasta de código Terraform reaproveitável, com variáveis de entrada e outputs. Veja [Módulos](03-terraform/modulos.md).
+
+**OIDC**
+:   Forma de um sistema (como o GitHub Actions) acessar a AWS sem senha fixa. Só é seguro quando a empresa controla o repositório e as permissões; por isso não usamos neste curso.
 
 **OU (Organizational Unit)**
 :   Uma "pasta" que agrupa contas na landing zone (ex.: Produção, Sandbox). As regras da OU valem para todas as contas dentro dela.
@@ -179,6 +197,9 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **Terraform**
 :   Ferramenta de infraestrutura como código: você descreve os recursos em arquivos `.tf` e ele cria tudo.
 
+**tflint**
+:   Ferramenta que procura erros e más práticas no código Terraform que o `terraform validate` não pega.
+
 **tfvars**
 :   Arquivo (`terraform.tfvars`) com os valores das variáveis. Não vai para o Git; use um `.example`.
 
@@ -187,3 +208,6 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 
 **VPC**
 :   Sua rede privada dentro da AWS. Veja [Rede e servidor do zero](03-terraform/vpc-e-ec2.md).
+
+**Workflow**
+:   Arquivo `.yml` em `.github/workflows/` que diz ao GitHub Actions quando rodar e o que fazer.
