@@ -1,0 +1,42 @@
+# Erros comuns
+
+Todos os erros que aparecem nas páginas do wiki, reunidos em um lugar. Use ++ctrl+f++ (ou ++cmd+f++ no Mac) e cole um pedaço da mensagem de erro.
+
+!!! tip "Antes de tudo"
+    1. **Leia a mensagem inteira.** Muitas vezes ela já diz o comando que resolve.
+    2. **Rode `pwd`** para ver onde você está, e **`git status`** para ver em que situação o repositório está.
+    3. Ainda travado? Mande para quem te ajuda **o comando que rodou e a mensagem completa**.
+
+## Terminal
+
+| Mensagem | O que significa | Como resolver |
+|---|---|---|
+| `command not found` / `não é reconhecido como um comando` | O comando foi digitado errado ou o programa não está instalado | Confira a digitação. Se acabou de instalar, feche e abra o terminal |
+| `No such file or directory` | A pasta ou arquivo não existe onde você está | `pwd` para ver onde está, `ls` para ver o que existe |
+| Terminal "travado" | Um comando está rodando ou esperando algo | ++ctrl+c++ cancela |
+| Tela estranha, não consigo sair (vim) | Você caiu no editor `vim` | ++esc++, digite `:q!` e ++enter++ |
+
+## Git e GitHub
+
+| Mensagem | O que significa | Como resolver |
+|---|---|---|
+| `fatal: not a git repository` | Você não está dentro de um repositório | `cd` para a pasta do projeto |
+| `nothing to commit, working tree clean` | Não há mudanças para salvar | Salvou o arquivo no editor? |
+| `nothing added to commit but untracked files present` | Arquivo novo sem `git add` | `git add nome-do-arquivo` |
+| `! [rejected] main -> main (fetch first)` | O GitHub tem commits que você não tem | `git pull` e depois `git push` |
+| `The current branch X has no upstream branch` | Primeira vez enviando essa branch | `git push -u origin nome-da-branch` |
+| `Authentication failed` / `Permission denied` | O computador não está logado no GitHub | `gh auth status`; se preciso, `gh auth login` |
+| `Your local changes would be overwritten by checkout` | Mudanças não salvas ao trocar de branch | Faça o commit antes de trocar |
+| `CONFLICT (content): Merge conflict in ...` | Duas versões mudaram a mesma linha | Veja [E se der conflito?](01-git-github/branches-e-pull-requests.md#e-se-der-conflito) |
+
+## AWS
+
+| Mensagem | O que significa | Como resolver |
+|---|---|---|
+| "Meu recurso sumiu" | Você está olhando outra região ou outra conta | Confira conta e região no canto superior direito do console (`eu-west-1`) |
+| `Error loading SSO Token` / `Token has expired` / `SSO session ... has expired` | Sessão do SSO não iniciada ou expirada | `aws sso login` |
+| `Unable to locate credentials` | O terminal não sabe qual profile usar | `export AWS_PROFILE=sandbox` ou `--profile sandbox` |
+| `The config profile (...) could not be found` | Nome de profile errado | `aws configure list-profiles` |
+| `AccessDenied ... explicit deny in a service control policy` | Regra da landing zone (SCP) | Não é erro seu. Confira região e tags; se precisar, fale com quem administra |
+| `BucketAlreadyExists` | Nome de bucket já usado por alguém no mundo | Escolha um nome mais único |
+| A sandbox não aparece no portal | Seu usuário não tem acesso liberado | Fale com quem administra a landing zone |

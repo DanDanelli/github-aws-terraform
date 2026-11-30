@@ -1,0 +1,22 @@
+# Site gerado pelo MkDocs
+site/
+
+# Python
+.venv/
+__pycache__/
+
+# Terraform (para quando chegarmos lá)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Segredos: nunca vão para o Git
+.env
+*.pem
+credentials
+
+# Sistema
+.DS_Store
+Thumbs.db
