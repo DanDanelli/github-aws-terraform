@@ -216,6 +216,9 @@ git commit -m "Adiciona Dependabot"
 git push
 ```
 
+!!! info "O Dependabot não abriu nenhum PR?"
+    Normal. Ele só começa a funcionar depois que o arquivo chega na `main` (passo 7), e só abre PR quando existe versão nova. Para conferir que ele rodou, veja a aba **Actions**: aparecem execuções com nomes como `terraform in /01-primeiro-bucket...` e `github_actions in /.`.
+
 ### 7. Faça o merge
 
 Com os checks verdes, faça o merge do PR e volte para a `main`:
