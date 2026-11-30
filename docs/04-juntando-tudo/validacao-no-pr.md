@@ -255,7 +255,7 @@ Faça o tflint encontrar um erro: em `02-vpc-ec2/servidor.tf`, troque o `instanc
 ??? success "Ver a solução"
     O `terraform validate` **passa**: para o Terraform, `instance_type` é só um texto. Quem falha é o **tflint**, com a regra `aws_instance_invalid_type`, dizendo que `t3.minusculo` não é um tipo de instância válido.
 
-    É exatamente esse tipo de erro que o tflint existe para pegar: sem ele, você só descobriria no `apply`. Volte para `t3.micro`, confira que o check fica verde e feche o PR sem merge (ou faça o merge da correção).
+    É exatamente esse tipo de erro que o tflint existe para pegar: sem ele, você só descobriria no `apply`. Volte para `t3.small`, confira que o check fica verde e feche o PR sem merge (ou faça o merge da correção).
 
 ## Resumo
 

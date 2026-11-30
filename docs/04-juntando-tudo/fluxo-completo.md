@@ -295,15 +295,10 @@ Tente sozinho antes de abrir!
 Quando terminar de estudar:
 
 1. Em **cada** pasta (`01`, `02`, `03`, `04`), rode `terraform destroy` e confira que `terraform state list` está vazio.
-2. Só depois, apague o bucket do state:
-
-    ```bash
-    BUCKET_STATE="bruno-tfstate-$(aws sts get-caller-identity --query Account --output text)"
-    aws s3 rb "s3://$BUCKET_STATE" --force
-    ```
-
-    !!! warning "Bucket com versionamento"
-        Se o `rb --force` reclamar que o bucket não está vazio, é por causa das versões antigas do state. Esvazie pelo console: abra o bucket → **Empty** → confirme. Depois rode o `rb` de novo.
+2. Só depois, apague o bucket do state. Como ele tem versionamento, guarda todas as versões antigas do state, e o `aws s3 rb --force` **não** consegue apagar essas versões. Por isso, esvazie pelo console primeiro:
+    1. No console, abra o S3 → o bucket `bruno-tfstate-...` → **Empty**.
+    2. Digite `permanently delete` para confirmar. Isso apaga também as versões antigas.
+    3. Volte para a lista de buckets, selecione o bucket → **Delete** e confirme com o nome dele.
 
 3. Confira no console (S3, EC2, VPC, IAM → Roles) que não sobrou nada com o seu prefixo.
 

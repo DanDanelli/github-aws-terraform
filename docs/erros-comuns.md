@@ -63,6 +63,6 @@ Todos os erros que aparecem nas páginas do wiki, reunidos em um lugar. Use ++ct
 | `Invalid workflow file` | Erro de indentação no YAML | 2 espaços por nível, nunca tab; a mensagem diz a linha |
 | Passo `terraform fmt` falhou | Arquivo fora do padrão de formatação | `terraform fmt -recursive`, commit e push |
 | tflint: `declared but not used` | Variável declarada e não usada | Use a variável ou apague a declaração |
-| tflint: `is an invalid value as instance_type` | Tipo de instância que não existe | Corrija o `instance_type` (ex.: `t3.micro`) |
+| tflint: `is an invalid value as instance_type` | Tipo de instância que não existe | Corrija o `instance_type` (ex.: `t3.small`) |
 | Pasta nova sem check | Pasta fora da matrix | Adicione na lista `pasta:` do workflow |
 

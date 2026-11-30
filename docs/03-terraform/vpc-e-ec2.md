@@ -41,7 +41,7 @@ flowchart TB
     Com o **Session Manager**, o próprio servidor abre uma conexão **de saída** para a AWS, e você acessa pelo console. **Nenhuma porta de entrada fica aberta.** É o padrão recomendado e combina com a regra "nada público" da sandbox.
 
 !!! warning "Custo"
-    Um `t3.micro` ligado custa poucos centavos de dólar por hora (mais o IP público). Destrua no mesmo dia.
+    Um `t3.small` ligado custa uns 2 centavos de dólar por hora (mais o IP público). Destrua no mesmo dia.
 
 ## Mão na massa
 
@@ -191,7 +191,7 @@ resource "aws_iam_instance_profile" "servidor" {
 
 resource "aws_instance" "servidor" {
   ami                    = data.aws_ami.amazon_linux.id
-  instance_type          = "t3.micro"
+  instance_type          = "t3.small"
   subnet_id              = aws_subnet.publica.id
   vpc_security_group_ids = [aws_security_group.servidor.id]
   iam_instance_profile   = aws_iam_instance_profile.servidor.name
@@ -219,6 +219,7 @@ O que cada bloco faz:
 - **Security group sem regra de entrada**: só tem a regra de **saída** (`egress`). Ninguém na internet consegue iniciar uma conexão com o servidor.
 - **IAM role + instance profile**: o "crachá" do servidor. A política `AmazonSSMManagedInstanceCore` é a permissão mínima para o Session Manager funcionar. O *instance profile* é o "porta-crachá" que liga a role à instância.
 - **`metadata_options { http_tokens = "required" }`**: liga o **IMDSv2**, uma proteção do serviço interno de metadados do servidor. Muitas landing zones exigem isso.
+- **`instance_type = "t3.small"`**: 2 vCPUs e 2 GB de memória. O `t3.micro` (1 GB) é mais barato, mas às vezes trava instalando pacotes.
 - **`user_data`**: um script que roda **uma vez**, na primeira vez que o servidor liga. Aqui ele instala o nginx (servidor web) e cria uma página.
 
 !!! tip "Organize por assunto"
@@ -336,6 +337,15 @@ Abra o PR, faça o merge e volte para a `main`.
 
 ??? failure "O botão **Connect** do Session Manager está cinza ou diz \"SSM Agent is not online\""
     Espere mais alguns minutos: o registro pode demorar. Se passar de 10 minutos, confira se a instância tem o instance profile (EC2 → instância → aba **Security** → **IAM Role**) e se a subnet tem rota para o internet gateway.
+
+??? failure "O Session Manager conecta mas trava, ou o `curl localhost` volta vazio"
+    O servidor provavelmente ficou sem memória durante o `dnf install`. Em EC2 → instância → aba **Monitoring**, a CPU fica alta (acima de 80%) por vários minutos. Confira se o `instance_type` é `t3.small`: o `t3.micro` tem só 1 GB e às vezes trava nesse passo.
+
+    Para recomeçar com um servidor novo (o `user_data` só roda na primeira vez que a instância liga):
+
+    ```bash
+    terraform apply -replace=aws_instance.servidor
+    ```
 
 ??? failure "`AccessDenied` ao criar a IAM role (`iam:CreateRole`)"
     Algumas landing zones restringem a criação de roles (por exemplo, exigem um prefixo no nome ou um *permissions boundary*). Mostre o erro para quem administra a landing zone.
