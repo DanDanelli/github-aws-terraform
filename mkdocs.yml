@@ -68,7 +68,14 @@ nav:
       - Entrar na sandbox pelo portal SSO: 02-aws/portal-sso.md
       - AWS CLI com SSO: 02-aws/aws-cli.md
       - "Primeiro serviço: S3": 02-aws/s3.md
-  - "3. Terraform": 03-terraform/index.md
+  - "3. Terraform":
+      - 03-terraform/index.md
+      - Instalar e preparar o repositório: 03-terraform/instalar.md
+      - Seu primeiro recurso: 03-terraform/primeiro-recurso.md
+      - Variáveis e outputs: 03-terraform/variaveis-e-outputs.md
+      - "State: o caderno do Terraform": 03-terraform/state.md
+      - Rede e servidor do zero (VPC e EC2): 03-terraform/vpc-e-ec2.md
+      - Módulos: 03-terraform/modulos.md
   - "4. Juntando tudo": 04-juntando-tudo/index.md
   - Glossário: glossario.md
   - Erros comuns: erros-comuns.md

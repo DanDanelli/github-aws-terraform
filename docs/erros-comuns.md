@@ -40,3 +40,18 @@ Todos os erros que aparecem nas páginas do wiki, reunidos em um lugar. Use ++ct
 | `AccessDenied ... explicit deny in a service control policy` | Regra da landing zone (SCP) | Não é erro seu. Confira região e tags; se precisar, fale com quem administra |
 | `BucketAlreadyExists` | Nome de bucket já usado por alguém no mundo | Escolha um nome mais único |
 | A sandbox não aparece no portal | Seu usuário não tem acesso liberado | Fale com quem administra a landing zone |
+
+## Terraform
+
+| Mensagem | O que significa | Como resolver |
+|---|---|---|
+| `No valid credential sources found` / erro de SSO | Sessão do SSO expirada ou `AWS_PROFILE` vazio | `aws sts get-caller-identity`; se falhar, `aws sso login` |
+| `Error: No configuration files` | Você está na pasta errada | `pwd` e `cd` para a pasta do exercício |
+| `Required plugins are not installed` / `Module not installed` | Faltou rodar o init | `terraform init` |
+| `Backend configuration changed` / `Backend initialization required` | O `backend.tf` foi criado ou mudou | `terraform init` (ou `terraform init -migrate-state`) |
+| `No value for required variable` | Variável obrigatória sem valor | Confira o `terraform.tfvars` na pasta |
+| `Unsupported argument` / `Reference to undeclared ...` | Nome de campo, variável ou recurso errado | Confira a digitação e a documentação do recurso |
+| `Error acquiring the state lock` | Outra execução está usando o state | Espere; se tiver certeza de que nada roda, `terraform force-unlock ID` |
+| O plan quer **apagar** algo que você não esperava | `key` do backend errada, pasta errada ou mudança que força recriação | **Não aplique.** Confira `terraform state list` e procure `forces replacement` no plan |
+| `AccessDenied ... service control policy` | Regra da landing zone | Confira região e tags no `default_tags`; se precisar, fale com quem administra |
+

@@ -14,11 +14,17 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **`origin`**
 :   O apelido que o Git dá para o repositório no GitHub de onde você clonou.
 
+**Apply**
+:   Comando do Terraform que executa o plano e cria, altera ou apaga recursos na AWS. Pede `yes` antes.
+
 **ARN**
 :   O "endereço completo" de qualquer recurso na AWS: `arn:aws:<serviço>:<região>:<conta>:<recurso>`.
 
 **AWS CLI**
 :   Programa para usar a AWS pelo terminal (`aws ...`). Veja [AWS CLI com SSO](02-aws/aws-cli.md).
+
+**Backend**
+:   Onde o Terraform guarda o state. Neste curso, um bucket S3 com trava (`use_lockfile`). Veja [State](03-terraform/state.md).
 
 **Branch**
 :   Linha paralela de trabalho em um repositório. Permite mexer em algo sem afetar a `main`. Veja [Branches e Pull Requests](01-git-github/branches-e-pull-requests.md).
@@ -41,17 +47,26 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **Conta (AWS account)**
 :   Um espaço isolado na AWS, com recursos e custos próprios. A landing zone da empresa tem várias contas; uma delas é a sua sandbox.
 
+**Data source**
+:   Bloco `data` do Terraform: lê uma informação da AWS sem criar nada (ex.: a AMI mais recente).
+
+**Destroy**
+:   Comando do Terraform que apaga tudo o que aquele código criou.
+
 **Diff**
 :   A diferença entre duas versões de um arquivo: linhas adicionadas (`+`, verde) e removidas (`-`, vermelho).
 
 **EC2**
-:   Serviço de servidores virtuais da AWS. Cada servidor é uma **instância**. Vamos usar na etapa de Terraform.
+:   Serviço de servidores virtuais da AWS. Cada servidor é uma **instância**. Veja [Rede e servidor do zero](03-terraform/vpc-e-ec2.md).
 
 **Git**
 :   Programa que guarda o histórico de versões dos seus arquivos. Roda no seu computador.
 
 **GitHub**
 :   Site onde você guarda repositórios Git na nuvem e colabora com outras pessoas.
+
+**HCL**
+:   A linguagem dos arquivos `.tf` do Terraform.
 
 **HEAD**
 :   Um "você está aqui" do Git: aponta para o commit e a branch em que você está agora.
@@ -62,8 +77,17 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **IAM Identity Center**
 :   O serviço de login único (SSO) da AWS. É ele que mostra o portal de acesso com as contas liberadas para você.
 
+**IAM role**
+:   Uma identidade com permissões que um serviço (como uma instância EC2) ou uma pessoa pode "vestir" temporariamente.
+
+**Internet Gateway**
+:   O "portão" entre a VPC e a internet.
+
 **Landing zone**
 :   O conjunto de contas AWS da empresa, já configurado com regras de segurança, login centralizado (SSO) e logs.
+
+**Lock (trava)**
+:   Proteção que impede duas execuções do Terraform de mexerem no mesmo state ao mesmo tempo.
 
 **Markdown** (`.md`)
 :   Jeito simples de formatar texto: `# Título`, `**negrito**`, `- item de lista`. Este wiki inteiro é escrito em Markdown.
@@ -74,11 +98,20 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **MFA**
 :   Verificação em duas etapas (senha + código ou aprovação no celular). Mesma ideia do 2FA.
 
+**Módulo**
+:   Uma pasta de código Terraform reaproveitável, com variáveis de entrada e outputs. Veja [Módulos](03-terraform/modulos.md).
+
 **OU (Organizational Unit)**
 :   Uma "pasta" que agrupa contas na landing zone (ex.: Produção, Sandbox). As regras da OU valem para todas as contas dentro dela.
 
+**Output**
+:   Valor que o Terraform mostra no final do `apply` (ex.: nome do bucket). Também é a "saída" de um módulo.
+
 **Permission set**
 :   O "crachá" com que você entra numa conta pelo SSO. Define o que você pode fazer (ex.: `AdministratorAccess`).
+
+**Plan**
+:   Comando do Terraform que mostra o que vai mudar (`+` criar, `~` alterar, `-` apagar) sem mudar nada.
 
 **Política (policy)**
 :   Documento que define permissões na AWS. Ex.: `AdministratorAccess` permite tudo.
@@ -91,6 +124,9 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 
 **Prompt**
 :   O texto que o terminal mostra antes do cursor, indicando que está esperando um comando.
+
+**Provider**
+:   Plugin do Terraform que sabe falar com um serviço (ex.: `hashicorp/aws`).
 
 **Pull**
 :   Trazer do GitHub para o seu computador os commits que você ainda não tem.
@@ -107,6 +143,9 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **Repositório** (repo)
 :   Uma pasta de projeto acompanhada pelo Git, com todo o histórico de mudanças.
 
+**Resource**
+:   Bloco `resource` do Terraform: algo que ele cria e gerencia (bucket, VPC, servidor).
+
 **S3**
 :   Serviço de armazenamento de arquivos da AWS.
 
@@ -116,14 +155,35 @@ Palavras que aparecem no wiki, em ordem alfabética. Use ++ctrl+f++ (ou ++cmd+f+
 **SCP (Service Control Policy)**
 :   Regra da landing zone que vale acima das suas permissões. Mesmo sendo administrador, uma ação bloqueada por SCP dá `AccessDenied`.
 
+**Security group**
+:   Firewall de uma instância EC2: define quem pode entrar e sair, e por quais portas.
+
+**Session Manager**
+:   Forma de acessar um servidor EC2 pelo console da AWS sem abrir portas nem usar chaves SSH.
+
 **SSO**
 :   *Single sign-on*, ou login único: você entra uma vez com o usuário da empresa e acessa várias contas e sistemas.
 
 **Staging** (área de preparação)
 :   Onde ficam as mudanças que você marcou com `git add` e que vão entrar no próximo commit.
 
+**State**
+:   Arquivo onde o Terraform anota tudo o que criou. Nunca vai para o Git e nunca é editado na mão.
+
+**Subnet**
+:   Uma parte da VPC, dentro de uma zona de disponibilidade (um data center).
+
 **Terminal**
 :   Janela onde você usa o computador digitando comandos. No Windows, use o **Git Bash**; no Mac, o app **Terminal**.
 
+**Terraform**
+:   Ferramenta de infraestrutura como código: você descreve os recursos em arquivos `.tf` e ele cria tudo.
+
+**tfvars**
+:   Arquivo (`terraform.tfvars`) com os valores das variáveis. Não vai para o Git; use um `.example`.
+
+**Variable**
+:   Entrada do código Terraform, declarada com `variable` e usada com `var.nome`.
+
 **VPC**
-:   Sua rede privada dentro da AWS. Vamos criar uma do zero na etapa de Terraform.
+:   Sua rede privada dentro da AWS. Veja [Rede e servidor do zero](03-terraform/vpc-e-ec2.md).
